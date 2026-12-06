@@ -12,9 +12,11 @@ git clone <repo-url> claude-skills && cd claude-skills
 Windows:
 
 ```powershell
-git clone <repo-url> claude-skills; cd claude-skills
+git clone -c core.longpaths=true <repo-url> claude-skills; cd claude-skills
 .\install.ps1
 ```
+
+`core.longpaths` wajib di Windows: `ppt-master` punya path panjang (>260 char kalau folder clone dalam).
 
 Agent lain (folder skill beda, tanpa plugin Claude):
 
