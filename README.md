@@ -148,3 +148,9 @@ All from [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills)
 - Some skills need extra tools that the installer does not set up: `ppt-master` (`pip install -r skills/ppt-master/requirements.txt`), `reanimate` (bun), `earshot` / `real-sound` (the earshot Python package), `graphify` (pip `graphifyy`), `explainroo`, `voicestudio`, `agent-reach` (their own CLI/app), `agentcash` (agentcash MCP).
 - `hackaton` expects the superpowers, caveman and ponytail plugins.
 - Copies here may be older than upstream. For the newest version of a third-party skill, install it from its source repo.
+
+## License
+
+- My own files (install scripts, `plugins.txt`, `upstream.txt`, this README, and the skills marked "Custom (mine)") are under the [MIT License](LICENSE).
+- Every third-party skill folder keeps its creator's license, in the `LICENSE` file inside that folder (MIT for most, Apache-2.0 for `graphify`, `frontend-design` and `playwright`, AGPL-3.0 for `voicestudio`). The root MIT license does not apply to them.
+- The 10 *fetched* skills are not in this repo; their terms are whatever their creators set.
