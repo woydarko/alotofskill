@@ -53,9 +53,11 @@ Installed by the scripts from [`plugins.txt`](plugins.txt) (Claude Code only).
 
 ## Skills (47)
 
-### Monad / web3
+37 skills are stored in [`skills/`](skills). The 10 marked *fetched* have no license that allows re-sharing, so they are not in this repo: the install scripts clone them straight from the creator's repo (list in [`upstream.txt`](upstream.txt), needs `git`).
 
-All from [therealharpaljadeja/monskills](https://github.com/therealharpaljadeja/monskills).
+### Monad / web3 (fetched)
+
+All from [therealharpaljadeja/monskills](https://github.com/therealharpaljadeja/monskills), fetched at install time.
 
 | Skill | What it does |
 |---|---|
@@ -131,7 +133,7 @@ All from [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills)
 | `ppt-master` | Generate full PowerPoint decks (SVG to native PPTX), with templates, images and narration | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) |
 | `graphify` | Turn code, docs, papers or media into a queryable knowledge graph | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) |
 | `agent-reach` | Read-only access to many platforms (X, Reddit, YouTube, Bilibili, GitHub, etc.) | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) |
-| `agentcash` | Call paid x402 APIs with a USDC wallet (enrichment, search, media, email) | [Merit-Systems/agentcash-skills](https://github.com/Merit-Systems/agentcash-skills) |
+| `agentcash` | Call paid x402 APIs with a USDC wallet (enrichment, search, media, email) | [Merit-Systems/agentcash-skills](https://github.com/Merit-Systems/agentcash-skills) (fetched) |
 
 ### Personal workflow
 

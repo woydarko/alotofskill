@@ -1,0 +1,13 @@
+# Skills fetched from their creator's repo at install time (no license to redistribute).
+# Read by install.sh / install.ps1.
+# <git repo url> <skill folder inside that repo>
+https://github.com/therealharpaljadeja/monskills skills/monskill
+https://github.com/therealharpaljadeja/monskills skills/why-monad
+https://github.com/therealharpaljadeja/monskills skills/concepts
+https://github.com/therealharpaljadeja/monskills skills/gas
+https://github.com/therealharpaljadeja/monskills skills/addresses
+https://github.com/therealharpaljadeja/monskills skills/scaffold
+https://github.com/therealharpaljadeja/monskills skills/indexer
+https://github.com/therealharpaljadeja/monskills skills/wallet-integration
+https://github.com/therealharpaljadeja/monskills skills/tooling-and-infra
+https://github.com/Merit-Systems/agentcash-skills skills/agentcash

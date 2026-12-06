@@ -12,6 +12,26 @@ New-Item -ItemType Directory -Force $Dest | Out-Null
 Copy-Item -Recurse -Force (Join-Path $PSScriptRoot "skills\*") $Dest
 Write-Host "skills: $((Get-ChildItem skills -Directory).Count) -> $Dest"
 
+# skills without a redistribution license: shallow-clone creator repo, copy folder
+$tmp = Join-Path ([IO.Path]::GetTempPath()) ("alotofskill-" + [guid]::NewGuid())
+$n = 0
+foreach ($line in Get-Content upstream.txt) {
+  $line = $line.Trim()
+  if (-not $line -or $line.StartsWith("#")) { continue }
+  $url, $path = $line -split '\s+', 2
+  $dir = Join-Path $tmp ($url -replace '[^A-Za-z0-9]', '_')
+  if (-not (Test-Path $dir)) {
+    git clone -q --depth 1 $url $dir
+    if (-not $?) { Write-Host "warn: clone $url"; continue }
+  }
+  $target = Join-Path $Dest (Split-Path $path -Leaf)
+  New-Item -ItemType Directory -Force $target | Out-Null
+  Copy-Item -Recurse -Force (Join-Path $dir "$path\*") $target
+  $n++
+}
+Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
+Write-Host "upstream skills: $n -> $Dest"
+
 if ($SkipPlugins) { return }
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
   Write-Host "claude CLI not found: plugins skipped (see plugins.txt)"; return
