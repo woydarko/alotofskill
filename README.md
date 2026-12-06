@@ -1,71 +1,148 @@
-# claude-skills
+# alotofskill
 
-Semua skill + plugin Claude Code dalam satu repo. Install sekali jalan.
+This is my personal skill collection for any needs: the skills and Claude Code plugins I use day to day, in one place, so I can install all of them at once on any machine or agent.
+
+It gets updated, but not on a fixed schedule. Skills get added, bumped or dropped whenever I change my own setup.
+
+Most skills here were made by other people. Every skill below links to its original GitHub repo. Star them, use the upstream version if you want the latest, and check each folder's LICENSE.
 
 ## Install
 
+Linux / macOS:
+
 ```bash
-git clone <repo-url> claude-skills && cd claude-skills
-./install.sh                 # skills -> ~/.claude/skills + plugin via `claude` CLI
+git clone https://github.com/woydarko/alotofskill.git && cd alotofskill
+./install.sh                 # skills -> ~/.claude/skills, plus plugins via the `claude` CLI
 ```
 
-Windows:
+Windows (PowerShell):
 
 ```powershell
-git clone -c core.longpaths=true <repo-url> claude-skills; cd claude-skills
+git clone -c core.longpaths=true https://github.com/woydarko/alotofskill.git; cd alotofskill
 .\install.ps1
 ```
 
-`core.longpaths` wajib di Windows: `ppt-master` punya path panjang (>260 char kalau folder clone dalam).
+`core.longpaths` is needed on Windows because `ppt-master` has very long file paths.
 
-Agent lain (folder skill beda, tanpa plugin Claude):
+Other agents (different skills folder, no Claude plugins):
 
 ```bash
 SKIP_PLUGINS=1 ./install.sh ~/.codex/skills
 ```
+
 ```powershell
 .\install.ps1 -Dest "$HOME\.codex\skills" -SkipPlugins
 ```
 
-Skill dengan nama sama di tujuan ditimpa versi repo. Restart agent setelah install.
+Skills with the same name in the target folder are overwritten. Restart the agent after installing.
 
-## Plugins (`plugins.txt`)
+## Plugins
 
-| Plugin | Marketplace |
-|---|---|
-| caveman | JuliusBrussee/caveman |
-| antislop | miqdadbadjuber/anti-slop |
-| ecc | affaan-m/ECC |
-| superpowers, theme-examples | anthropics/claude-plugins-official |
-| ponytail | dietrichgebert/ponytail |
-| solidity, battlechain, battlechain-tutorial | Cyfrin/solskill |
-| (marketplace saja) | pbakaus/impeccable |
+Installed by the scripts from [`plugins.txt`](plugins.txt) (Claude Code only).
+
+| Plugin | What it does | Source |
+|---|---|---|
+| caveman | Ultra-terse reply mode that cuts output tokens | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |
+| antislop | Rules that stop generic "AI slop" in code, UI and copy | [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) |
+| ecc | Big bundle of agents, skills and commands (reviewers, build fixers, TDD, etc.) | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
+| superpowers | Process skills: brainstorming, plans, TDD, debugging, verification | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
+| theme-examples | Example themes for Claude Code | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
+| ponytail | "Lazy senior dev" mode: smallest complete change | [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail) |
+| solidity, battlechain, battlechain-tutorial | Solidity dev and security skills from Cyfrin | [Cyfrin/solskill](https://github.com/Cyfrin/solskill) |
+| (marketplace only) | Impeccable design skills marketplace | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
 
 ## Skills (47)
 
-**Monad / web3 (9)** — `monskill` (entry point), `addresses`, `concepts`, `gas`, `indexer`, `scaffold`, `tooling-and-infra`, `wallet-integration`, `why-monad`
+### Monad / web3
 
-**Midnight Network (4)** — `midnight-api`, `midnight-compact`, `midnight-concepts`, `midnight-network`
+All from [therealharpaljadeja/monskills](https://github.com/therealharpaljadeja/monskills).
 
-**Security / audit (5)** — `bug-bounty`, `bugbounty-superagent`, `solidity-auditor`, `x-ray`, `fizz` (fuzz suite gen)
+| Skill | What it does |
+|---|---|
+| `monskill` | Entry point for building on Monad; routes the agent to the right sub-skill |
+| `why-monad` | Why build on Monad and how it compares to other chains |
+| `concepts` | Monad architecture that affects devs: async/parallel execution, block states, reserve balance |
+| `gas` | How gas pricing works on Monad (charged on gas limit, different base fee) vs Ethereum |
+| `addresses` | Known protocol contract addresses on Monad testnet and mainnet |
+| `scaffold` | End-to-end guide from idea to production app on Monad |
+| `indexer` | Set up an Envio HyperIndex indexer for onchain events |
+| `wallet-integration` | Add wallet connect and auth to a Monad frontend with Para (embedded MPC wallets) |
+| `tooling-and-infra` | Directory of tools and infra providers that support Monad |
 
-**Video / motion / audio (10)** — `video-director`, `take-one`, `huashu-motion`, `rossark-motion-skill`, `reanimate`, `argo-guide`, `explainroo`, `real-sound`, `earshot`, `voicestudio`
+### Midnight Network
 
-**Three.js (10)** — `threejs-animation`, `-fundamentals`, `-geometry`, `-interaction`, `-lighting`, `-loaders`, `-materials`, `-postprocessing`, `-shaders`, `-textures`
+All from [mzf11125/midnight_agent_skills](https://github.com/mzf11125/midnight_agent_skills).
 
-**Frontend / docs / tools (4)** — `frontend-design`, `playwright`, `ppt-master`, `graphify`
+| Skill | What it does |
+|---|---|
+| `midnight-concepts` | Basics of Midnight: zero-knowledge, privacy model, architecture, use cases |
+| `midnight-compact` | Compact language for writing privacy-preserving smart contracts |
+| `midnight-api` | Midnight APIs for dApps: wallet connector, midnight-js, client generation |
+| `midnight-network` | Infra side: validators, indexers, network operations |
 
-**Workflow / project (5)** — `hackaton`, `game-over-2026`, `pivy-x-content-planner`, `agent-reach`, `agentcash`
+### Security / audit
 
-## Catatan analisa
+| Skill | What it does | Source |
+|---|---|---|
+| `solidity-auditor` | Security audit of Solidity code while you develop, with multi-pass loop mode | [pashov/skills](https://github.com/pashov/skills) |
+| `x-ray` | Pre-audit `x-ray.md` report: overview, threat model, attack surfaces | [pashov/skills](https://github.com/pashov/skills) |
+| `fizz` | Generate Echidna/Medusa fuzz suites from Foundry or Hardhat projects | [pashov/skills](https://github.com/pashov/skills) |
+| `bug-bounty` | Authorized bug-bounty workflow: scope, recon, PoC, severity, reports | Custom (mine) |
+| `bugbounty-superagent` | Full-spectrum security agent persona for authorized bounty work (web3, web/API, infra) | Custom (mine) |
 
-- **Butuh dependency luar** (skill ke-copy, tool belum):
-  `ppt-master` (`pip install -r skills/ppt-master/requirements.txt`, `.env` dari `.env.example`),
-  `reanimate` (bun), `real-sound` (python), `graphify` (pip `graphifyy`),
-  `explainroo` / `earshot` / `voicestudio` / `agent-reach` (CLI/app masing-masing),
-  `agentcash` (MCP server agentcash).
-- **Bergantung plugin**: `hackaton` pakai superpowers + caveman + ponytail.
-- **Overlap**: `bug-bounty` vs `bugbounty-superagent`; `solidity-auditor`/`x-ray`/`fizz` vs plugin `solidity`; `frontend-design` vs plugin `antislop`; `playwright` vs ecc e2e.
-- **Berat**: `ppt-master` ~68 MB (templates), `rossark-motion-skill` & `take-one` ~10 MB (demo mp4/gif).
-- **Tidak ikut**: skill bawaan Claude.ai (`docx`, `pdf`, `pptx`, `xlsx`, `skill-creator`, dll — sudah ada di akun), plugin org claude.ai (`engineering`, `social-media-skills`, dll — aktif lewat akun), `~/.claude/CLAUDE.md` / `RTK.md`.
-- Mayoritas skill pihak ketiga (lihat LICENSE di tiap folder). Simpan repo **private**.
+### Video / motion / audio
+
+| Skill | What it does | Source |
+|---|---|---|
+| `video-director` | Direct, build and verify short videos written as code (HTML/Canvas/Three.js, GSAP, Remotion) | [win4r/video-director](https://github.com/win4r/video-director) |
+| `take-one` | Turn a short request into a finished short film rendered from code, run like a studio team | [talsiach/take-one](https://github.com/talsiach/take-one) |
+| `huashu-motion` | Motion graphics, launch videos and explainers as editable code | [alchaincyf/huashu-motion](https://github.com/alchaincyf/huashu-motion) |
+| `rossark-motion-skill` | Calm, believable motion for characters, creatures and drawn things | [rossark0/rossark-motion-skill](https://github.com/rossark0/rossark-motion-skill) |
+| `reanimate` | Clone an animation from a URL, video, gif or Lottie frame by frame, then verify it | [NiazMorshed2007/reanimate](https://github.com/NiazMorshed2007/reanimate) |
+| `argo-guide` | Product demo videos from Playwright scripts with AI voiceover and overlays | [shreyaskarnik/argo](https://github.com/shreyaskarnik/argo) |
+| `explainroo` | Explainer videos (MP4) with a locally made voice-over, no API key | [vincentsch/explainroo](https://github.com/vincentsch/explainroo) |
+| `earshot` | Lets the agent "listen": judge, pick, trim and compare audio by measurement | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) |
+| `real-sound` | Realistic soundtracks for code-made videos from real licensed recordings | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) |
+| `voicestudio` | Local TTS with saved/designed voices, transcription, dubbing via VoiceStudio | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) |
+
+### Three.js
+
+All from [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills).
+
+| Skill | What it does |
+|---|---|
+| `threejs-fundamentals` | Scene setup, cameras, renderer, Object3D hierarchy |
+| `threejs-geometry` | Built-in shapes, BufferGeometry, custom geometry, instancing |
+| `threejs-materials` | PBR, basic, phong and shader materials |
+| `threejs-textures` | Texture types, UV mapping, environment maps |
+| `threejs-lighting` | Light types, shadows, environment lighting |
+| `threejs-loaders` | Loading GLTF, textures, HDR and other assets |
+| `threejs-animation` | Keyframe, skeletal and morph-target animation, mixing |
+| `threejs-interaction` | Raycasting, controls, mouse/touch input, selection |
+| `threejs-shaders` | GLSL, ShaderMaterial, uniforms, custom effects |
+| `threejs-postprocessing` | EffectComposer, bloom, DOF, screen effects |
+
+### Frontend / docs / tools
+
+| Skill | What it does | Source |
+|---|---|---|
+| `frontend-design` | Distinctive, production-grade frontend UI that avoids generic AI look | [anthropics/skills](https://github.com/anthropics/skills) |
+| `playwright` | Drive a real browser from the terminal: navigate, fill forms, screenshot, extract | [openai/skills](https://github.com/openai/skills) (based on [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli)) |
+| `ppt-master` | Generate full PowerPoint decks (SVG to native PPTX), with templates, images and narration | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) |
+| `graphify` | Turn code, docs, papers or media into a queryable knowledge graph | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) |
+| `agent-reach` | Read-only access to many platforms (X, Reddit, YouTube, Bilibili, GitHub, etc.) | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) |
+| `agentcash` | Call paid x402 APIs with a USDC wallet (enrichment, search, media, email) | [Merit-Systems/agentcash-skills](https://github.com/Merit-Systems/agentcash-skills) |
+
+### Personal workflow
+
+| Skill | What it does | Source |
+|---|---|---|
+| `hackaton` | Hackathon orchestrator on top of superpowers: intake, docs bundle, build, pitch, submission, web3 mode | Custom (mine) |
+| `game-over-2026` | Rules, judging and Decentraland SDK7 build guide for the Game Over 2026 game jam | Custom (mine) |
+| `pivy-x-content-planner` | Plan and write X/Twitter content for PIVY (privacy-first crypto payments) | Custom (mine) |
+
+## Notes
+
+- Some skills need extra tools that the installer does not set up: `ppt-master` (`pip install -r skills/ppt-master/requirements.txt`), `reanimate` (bun), `earshot` / `real-sound` (the earshot Python package), `graphify` (pip `graphifyy`), `explainroo`, `voicestudio`, `agent-reach` (their own CLI/app), `agentcash` (agentcash MCP).
+- `hackaton` expects the superpowers, caveman and ponytail plugins.
+- Copies here may be older than upstream. For the newest version of a third-party skill, install it from its source repo.
