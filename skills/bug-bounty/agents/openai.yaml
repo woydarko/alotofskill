@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bug Bounty Research"
+  short_description: "Authorized security research workflow"
+  default_prompt: "Use $bug-bounty to assess the permitted target and prepare an evidence-based report."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "PIVY X Content Planner"
+  short_description: "Write PIVY X posts in its native voice."
+  default_prompt: "Use this skill to plan, write, review, and optimize X/Twitter content for PIVY based on its docs, Jan-May content patterns, copywriting style, tone, content pillars, and reply strategy."

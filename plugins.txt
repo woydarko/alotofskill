@@ -1,0 +1,20 @@
+# Claude Code plugins. Read by install.sh / install.ps1.
+# marketplace <github owner/repo | git url>
+# plugin <name>@<marketplace>
+marketplace anthropics/claude-plugins-official
+marketplace JuliusBrussee/caveman
+marketplace https://github.com/miqdadbadjuber/anti-slop.git
+marketplace affaan-m/ECC
+marketplace dietrichgebert/ponytail
+marketplace Cyfrin/solskill
+marketplace pbakaus/impeccable
+
+plugin caveman@caveman
+plugin antislop@anti-slop
+plugin ecc@ecc
+plugin superpowers@claude-plugins-official
+plugin ponytail@ponytail
+plugin solidity@solskill
+plugin battlechain@solskill
+plugin battlechain-tutorial@solskill
+plugin theme-examples@claude-plugins-official
